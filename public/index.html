@@ -8,13 +8,20 @@
 
 <body>
 
-    <h2>Real-Time Chat</h2>
+    <div class="chat-header">
+        <h2>Real-Time Chat</h2>
+        <div class="user-info">
+            User: <span id="usernameDisplay">...</span>
+            <button id="changeUsernameBtn" onclick="changeUsername()">Change</button>
+        </div>
+    </div>
 
     <div id="messages"></div>
 
-    <input id="messageInput" type="text" placeholder="Type a message...">
-
-    <button onclick="sendMessage()">Send</button>
+    <div class="input-container">
+        <input id="messageInput" type="text" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
 
     <script src="script.js"></script>
 
