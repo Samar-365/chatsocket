@@ -1,0 +1,29 @@
+const socket = new WebSocket("ws://localhost:3000");
+
+const messages = document.getElementById("messages");
+
+socket.onopen = () => {
+    console.log("Connected");
+};
+
+socket.onmessage = (event) => {
+
+    const div = document.createElement("div");
+
+    div.className = "message";
+
+    div.innerText = event.data;
+
+    messages.appendChild(div);
+
+    messages.scrollTop = messages.scrollHeight;
+};
+
+function sendMessage() {
+
+    const input = document.getElementById("messageInput");
+
+    socket.send(input.value);
+
+    input.value = "";
+}
