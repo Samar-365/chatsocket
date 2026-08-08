@@ -20,10 +20,12 @@ socket.onmessage = (event) => {
 };
 
 function sendMessage() {
-
     const input = document.getElementById("messageInput");
+    const text = input.value.trim();
 
-    socket.send(input.value);
+    if (!text) return;
+
+    socket.send(text);
 
     input.value = "";
 }
