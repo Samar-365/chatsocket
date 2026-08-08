@@ -15,6 +15,6 @@ node server.js
 Connect your phone or secondary device to the same Wi-Fi network.
 
 Open Chrome/Safari/Edge on that device and go to:
-http://<YOUR-LOCAL-IP>:3000
+http://YOUR-LOCAL-IP:3000
 
 (Example: http://192.168.1.15:3000)
