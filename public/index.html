@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatSocket</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; }
+      #messages { list-style: none; padding: 0; }
+      #messages li { padding: 0.25rem 0; }
+      form { display: flex; gap: 0.5rem; margin-top: 1rem; }
+      input { flex: 1; }
+    </style>
+  </head>
+  <body>
+    <h1>ChatSocket</h1>
+    <ul id="messages"></ul>
+    <form id="chat-form">
+      <input id="message" type="text" autocomplete="off" placeholder="Type a message" required />
+      <button type="submit">Send</button>
+    </form>
+
+    <script>
+      const messages = document.getElementById('messages');
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('message');
+      const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+      const socket = new WebSocket(`${protocol}://${window.location.host}`);
+
+      socket.addEventListener('message', (event) => {
+        const item = document.createElement('li');
+        item.textContent = event.data;
+        messages.appendChild(item);
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        socket.send(text);
+        input.value = '';
+        input.focus();
+      });
+    </script>
+  </body>
+</html>

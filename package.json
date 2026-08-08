@@ -1,0 +1,20 @@
+{
+  "name": "chatsocket",
+  "version": "1.0.0",
+  "description": "A WebSocket based chat app",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://localhost:26831/Samar-365/chatsocket"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.21.3"
+  }
+}
