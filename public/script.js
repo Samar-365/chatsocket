@@ -1,6 +1,7 @@
 const messages = document.getElementById("messages");
 const messageInput = document.getElementById("messageInput");
 const usernameDisplay = document.getElementById("usernameDisplay");
+const statusIndicator = document.getElementById("statusIndicator");
 
 // Unique ID for this client session to distinguish own messages
 const clientSenderId = Math.random().toString(36).substring(2, 9);
@@ -25,43 +26,80 @@ function changeUsername() {
     }
 }
 
-const socket = new WebSocket("ws://localhost:3000");
+let socket;
+let reconnectTimer = null;
 
-socket.onopen = () => {
-    console.log("Connected");
-};
+function updateStatus(status, text) {
+    if (!statusIndicator) return;
+    statusIndicator.className = `status ${status}`;
+    statusIndicator.innerText = text;
+}
 
-socket.onmessage = (event) => {
-    const div = document.createElement("div");
+function connectWebSocket() {
+    updateStatus("connecting", "Connecting...");
+    socket = new WebSocket("ws://localhost:3000");
 
-    try {
-        const data = JSON.parse(event.data);
-        const isMe = data.senderId === clientSenderId;
+    socket.onopen = () => {
+        console.log("Connected");
+        updateStatus("connected", "Connected");
+        if (reconnectTimer) {
+            clearTimeout(reconnectTimer);
+            reconnectTimer = null;
+        }
+    };
 
-        div.className = `message ${isMe ? "sent" : "received"}`;
+    socket.onmessage = (event) => {
+        const div = document.createElement("div");
 
-        const metaDiv = document.createElement("div");
-        metaDiv.className = "message-meta";
-        metaDiv.innerText = `${data.username || "Anonymous"} • ${data.timestamp || ""}`;
+        try {
+            const data = JSON.parse(event.data);
+            const isMe = data.senderId === clientSenderId;
 
-        const textDiv = document.createElement("div");
-        textDiv.className = "message-text";
-        textDiv.innerText = data.message;
+            div.className = `message ${isMe ? "sent" : "received"}`;
 
-        div.appendChild(metaDiv);
-        div.appendChild(textDiv);
-    } catch (e) {
-        div.className = "message received";
-        div.innerText = event.data;
-    }
+            const metaDiv = document.createElement("div");
+            metaDiv.className = "message-meta";
+            metaDiv.innerText = `${data.username || "Anonymous"} • ${data.timestamp || ""}`;
 
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-};
+            const textDiv = document.createElement("div");
+            textDiv.className = "message-text";
+            textDiv.innerText = data.message;
+
+            div.appendChild(metaDiv);
+            div.appendChild(textDiv);
+        } catch (e) {
+            div.className = "message received";
+            div.innerText = event.data;
+        }
+
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+    };
+
+    socket.onclose = () => {
+        console.log("Disconnected");
+        updateStatus("disconnected", "Disconnected (reconnecting...)");
+        if (!reconnectTimer) {
+            reconnectTimer = setTimeout(connectWebSocket, 3000);
+        }
+    };
+
+    socket.onerror = (err) => {
+        console.error("WebSocket error:", err);
+        socket.close();
+    };
+}
+
+connectWebSocket();
 
 function sendMessage() {
     const text = messageInput.value.trim();
     if (!text) return;
+
+    if (!socket || socket.readyState !== WebSocket.OPEN) {
+        alert("Cannot send message: Not connected to server.");
+        return;
+    }
 
     const payload = {
         senderId: clientSenderId,

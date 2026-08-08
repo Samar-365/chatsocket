@@ -18,6 +18,30 @@ body {
     color: #333;
 }
 
+.status {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 4px;
+}
+
+.status.connected {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status.disconnected {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.status.connecting {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
 .user-info {
     font-size: 13px;
     color: #666;

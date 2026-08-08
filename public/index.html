@@ -9,7 +9,10 @@
 <body>
 
     <div class="chat-header">
-        <h2>Real-Time Chat</h2>
+        <div>
+            <h2>Real-Time Chat</h2>
+            <span id="statusIndicator" class="status disconnected">Disconnected</span>
+        </div>
         <div class="user-info">
             User: <span id="usernameDisplay">...</span>
             <button id="changeUsernameBtn" onclick="changeUsername()">Change</button>
