@@ -27,3 +27,10 @@ function sendMessage() {
 
     input.value = "";
 }
+
+const messageInput = document.getElementById("messageInput");
+messageInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
