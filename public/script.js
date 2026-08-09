@@ -148,6 +148,10 @@ function logout() {
     localStorage.removeItem("chat_token");
     localStorage.removeItem("chat_username");
 
+    if (messages) {
+        messages.innerHTML = "";
+    }
+
     if (socket) {
         socket.close();
         socket = null;
@@ -160,6 +164,7 @@ function logout() {
     updateStatus("disconnected", "Disconnected");
     setAuthenticatedState(false);
 }
+
 
 function updateStatus(status, text) {
     if (!statusIndicator) return;
