@@ -35,7 +35,7 @@ body {
 .status {
     font-size: 11px;
     padding: 3px 10px;
-    border-radius: 12px;
+    border-radius: 6px;
     font-weight: 600;
     display: inline-block;
     margin-top: 4px;
@@ -272,4 +272,4 @@ input:disabled {
     font-size: 15px;
     border-radius: 8px;
     margin-top: 4px;
-}
+}
