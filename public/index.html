@@ -1,33 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WebSocket Chat</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="chat-header">
-        <div>
-            <h2>Real-Time Chat</h2>
-            <span id="statusIndicator" class="status disconnected">Disconnected</span>
-        </div>
-        <div class="user-info">
-            User: <span id="usernameDisplay">...</span>
-            <button id="changeUsernameBtn" onclick="changeUsername()">Change</button>
+    <!-- Authentication Modal Overlay -->
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2 id="authTitle">Welcome Back</h2>
+                <p id="authSubtitle">Sign in to join the conversation</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Sign In</button>
+                <button id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">Register</button>
+            </div>
+
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group">
+                    <label for="authUsername">Username</label>
+                    <input id="authUsername" type="text" placeholder="Enter username" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input id="authPassword" type="password" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+
+                <div id="authError" class="auth-error hidden"></div>
+
+                <button type="submit" id="authSubmitBtn" class="auth-submit-btn">Sign In</button>
+            </form>
         </div>
     </div>
 
-    <div id="messages"></div>
+    <!-- Main Chat Interface -->
+    <div class="chat-container">
+        <div class="chat-header">
+            <div>
+                <h2>Real-Time Chat</h2>
+                <span id="statusIndicator" class="status disconnected">Disconnected</span>
+            </div>
+            <div class="user-info">
+                User: <span id="usernameDisplay">...</span>
+                <button id="logoutBtn" onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </div>
 
-    <div class="input-container">
-        <input id="messageInput" type="text" placeholder="Type a message...">
-        <button onclick="sendMessage()">Send</button>
+        <div id="messages"></div>
+
+        <div class="input-container">
+            <input id="messageInput" type="text" placeholder="Type a message..." disabled>
+            <button id="sendBtn" onclick="sendMessage()" disabled>Send</button>
+        </div>
     </div>
 
     <script src="script.js"></script>
 
 </body>
 
-</html>
+</html>
